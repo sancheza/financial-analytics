@@ -62,3 +62,7 @@ temp/
 
 # Temporary shell scripts
 run*.sh
+
+# Private files (never commit internal/sensitive docs or configs)
+private-*
+priv-*
