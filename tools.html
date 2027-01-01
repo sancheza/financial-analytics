@@ -1,0 +1,2253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial Tool Directory</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f7;
+      --border: #d8dee6;
+      --text: #1b2430;
+      --muted: #586575;
+      --accent: #0b63ce;
+      --accent-soft: #e8f1fc;
+      --green: #166534;
+      --green-bg: #dcfce7;
+      --amber: #9a3412;
+      --amber-bg: #ffedd5;
+      --gray: #475569;
+      --gray-bg: #e2e8f0;
+      --purple: #6b21a8;
+      --purple-bg: #f3e8ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --surface-alt: #1f2630;
+        --border: #30363d;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --accent: #58a6ff;
+        --accent-soft: #172b45;
+        --green: #7ee787;
+        --green-bg: #122d1b;
+        --amber: #f0a850;
+        --amber-bg: #31200c;
+        --gray: #b1bac4;
+        --gray-bg: #262c36;
+        --purple: #d2a8ff;
+        --purple-bg: #271a3c;
+        --code-bg: #090d13;
+        --code-fg: #e6edf3;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 1.75rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.96rem; }
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+    .stat-box strong { color: var(--text); font-size: 1rem; margin-right: 4px; }
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 12px 0 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .search-input {
+      flex: 1 1 300px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .search-input:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .view-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .view-toggle button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .pill:hover { border-color: var(--accent); }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .pill .count { opacity: 0.78; font-size: 0.78rem; margin-left: 3px; }
+    .sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+    .topic-section { margin-bottom: 34px; }
+    .topic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .topic-header h2 { margin: 0; font-size: 1.25rem; }
+    .topic-count { color: var(--muted); font-weight: 400; font-size: 0.95rem; }
+    .topic-summary { margin: 3px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 520px) {
+      .card-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card h3 { margin: 0; font-size: 1.03rem; }
+    .path-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+    }
+    .path-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .path-chip:hover { text-decoration: underline; }
+    .doc-link {
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .doc-link:hover { border-color: var(--accent); color: var(--accent); }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      justify-content: flex-end;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-kind { background: var(--accent-soft); color: var(--accent); }
+    .badge-readonly { background: var(--green-bg); color: var(--green); }
+    .badge-mutating { background: var(--amber-bg); color: var(--amber); }
+    .badge-retired { background: var(--gray-bg); color: var(--gray); }
+    .badge-demo { background: var(--purple-bg); color: var(--purple); }
+    .badge-platform { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
+    .when { margin: 0; font-size: 0.9rem; color: var(--text); }
+    .cmds { display: flex; flex-direction: column; gap: 5px; }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      overflow-x: auto;
+    }
+    .cmd-row code { white-space: pre; }
+    .copy-btn {
+      flex: 0 0 auto;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: var(--code-fg);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.18); }
+    .meta-line {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .meta-label { font-weight: 600; color: var(--text); }
+    .meta-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.75rem;
+    }
+    .meta-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+    .meta-link:hover { color: var(--accent); border-color: var(--accent); }
+    .table-wrap {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-weight: 600; }
+    td code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+    }
+    .misc-box {
+      margin-top: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .misc-box h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    .page-footer {
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .page-footer code {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+    .page-footer .copy-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Financial Tool Directory</h1>
+        <p class="subtitle">Every runnable script in this repo, grouped by topic.</p>
+      </div>
+      <div class="stats">
+        <div class="stat-box"><strong>45</strong> total tools</div>
+        <div class="stat-box"><strong>44</strong> active</div>
+        <div class="stat-box"><strong>5</strong> topics</div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="search-row">
+        <input id="search" class="search-input" type="search"
+               placeholder="Filter by tool, topic, command, host, or platform (press / to focus)..."
+               aria-label="Filter tools">
+        <div class="view-toggle" role="group" aria-label="View mode">
+          <button type="button" class="active" data-view="cards">Grouped Cards</button>
+          <button type="button" data-view="table">Compact Table</button>
+        </div>
+      </div>
+      <div class="pill-row">
+        <button class="pill active" type="button" data-filter-topic="all">All Topics <span class="count">45</span></button><button class="pill" type="button" data-filter-topic="stock_data">Stock data <span class="count">9</span></button><button class="pill" type="button" data-filter-topic="screeners_and_calculators">Screeners and calculators <span class="count">5</span></button><button class="pill" type="button" data-filter-topic="bonds_and_treasuries">Bonds and Treasuries <span class="count">13</span></button><button class="pill" type="button" data-filter-topic="quote_server">Quote server <span class="count">13</span></button><button class="pill" type="button" data-filter-topic="libreoffice_macros">LibreOffice macros <span class="count">5</span></button>
+      </div>
+      <div class="pill-row">
+        <button class="pill active" type="button" data-filter-attr="all">All Modes</button>
+        <button class="pill" type="button" data-filter-attr="safety:read-only">Read-Only</button>
+        <button class="pill" type="button" data-filter-attr="safety:mutating">Changes State</button>
+        <span class="sep"></span>
+        <button class="pill" type="button" data-filter-attr="status:active">Active Only</button>
+        <button class="pill" type="button" data-filter-attr="status:retired">Retired</button>
+        <button class="pill" type="button" data-filter-attr="kind:tui">TUI</button>
+        <button class="pill" type="button" data-filter-attr="kind:service">Services</button>
+      </div>
+    </div>
+
+    <main id="cards-view">
+      
+    <section class="topic-section" data-topic-section="stock_data" id="topic-stock_data">
+      <div class="topic-header">
+        <div>
+          <h2>Stock data <span class="topic-count">(9)</span></h2>
+          <p class="topic-summary"></p>
+        </div>
+      </div>
+      <div class="card-grid">
+        
+      <article class="card" id="tool-get_dividend_py"
+               data-topic="stock_data"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="dividend yield get_dividend.py stock data get dividend yield for tickers, optionally written to a file. cli active mutating  ./get_dividend.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Dividend yield</h3>
+            <div class="path-row">
+              <a class="path-chip" href="get_dividend.py">get_dividend.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Get dividend yield for tickers, optionally written to a file.</p>
+        <div class="cmds"><div class="cmd-row"><code>./get_dividend.py</code><button class="copy-btn" type="button" data-cmd="./get_dividend.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-get_ex_dividend_py"
+               data-topic="stock_data"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="cli"
+               data-search="ex-dividend date get_ex_dividend.py stock data get a ticker&#x27;s ex-dividend date. cli active read-only  ./get_ex_dividend.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Ex-dividend date</h3>
+            <div class="path-row">
+              <a class="path-chip" href="get_ex_dividend.py">get_ex_dividend.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Get a ticker&#x27;s ex-dividend date.</p>
+        <div class="cmds"><div class="cmd-row"><code>./get_ex_dividend.py</code><button class="copy-btn" type="button" data-cmd="./get_ex_dividend.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-get_earnings_date_py"
+               data-topic="stock_data"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="cli"
+               data-search="earnings date get_earnings_date.py stock data get a ticker&#x27;s next earnings date. cli active read-only  ./get_earnings_date.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Earnings date</h3>
+            <div class="path-row">
+              <a class="path-chip" href="get_earnings_date.py">get_earnings_date.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Get a ticker&#x27;s next earnings date.</p>
+        <div class="cmds"><div class="cmd-row"><code>./get_earnings_date.py</code><button class="copy-btn" type="button" data-cmd="./get_earnings_date.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-get_fair_value_py"
+               data-topic="stock_data"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="fair value get_fair_value.py stock data get fair value estimates, optionally written to a file. cli active mutating  ./get_fair_value.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Fair value</h3>
+            <div class="path-row">
+              <a class="path-chip" href="get_fair_value.py">get_fair_value.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Get fair value estimates, optionally written to a file.</p>
+        <div class="cmds"><div class="cmd-row"><code>./get_fair_value.py</code><button class="copy-btn" type="button" data-cmd="./get_fair_value.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-get_forwardpe_py"
+               data-topic="stock_data"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="cli"
+               data-search="forward p/e get_forwardpe.py stock data get a ticker&#x27;s forward p/e. cli active read-only  ./get_forwardpe.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Forward P/E</h3>
+            <div class="path-row">
+              <a class="path-chip" href="get_forwardpe.py">get_forwardpe.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Get a ticker&#x27;s forward P/E.</p>
+        <div class="cmds"><div class="cmd-row"><code>./get_forwardpe.py</code><button class="copy-btn" type="button" data-cmd="./get_forwardpe.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-get_pb_py"
+               data-topic="stock_data"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="cli"
+               data-search="price to book get_pb.py stock data get a ticker&#x27;s price-to-book ratio. cli active read-only  ./get_pb.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Price to book</h3>
+            <div class="path-row">
+              <a class="path-chip" href="get_pb.py">get_pb.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Get a ticker&#x27;s price-to-book ratio.</p>
+        <div class="cmds"><div class="cmd-row"><code>./get_pb.py</code><button class="copy-btn" type="button" data-cmd="./get_pb.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-get_projected_fcf_py"
+               data-topic="stock_data"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="cli"
+               data-search="projected free cash flow get_projected_fcf.py stock data get projected free cash flow from gurufocus. cli active read-only  ./get_projected_fcf.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Projected free cash flow</h3>
+            <div class="path-row">
+              <a class="path-chip" href="get_projected_fcf.py">get_projected_fcf.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Get projected free cash flow from GuruFocus.</p>
+        <div class="cmds"><div class="cmd-row"><code>./get_projected_fcf.py</code><button class="copy-btn" type="button" data-cmd="./get_projected_fcf.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-get_ticker_range_py"
+               data-topic="stock_data"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="cli"
+               data-search="price history download get_ticker_range.py stock data download recent prices for a fixed list of tickers. cli active read-only  ./get_ticker_range.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Price history download</h3>
+            <div class="path-row">
+              <a class="path-chip" href="get_ticker_range.py">get_ticker_range.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Download recent prices for a fixed list of tickers.</p>
+        <div class="cmds"><div class="cmd-row"><code>./get_ticker_range.py</code><button class="copy-btn" type="button" data-cmd="./get_ticker_range.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-get_yearly_performance_py"
+               data-topic="stock_data"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="cli"
+               data-search="yearly performance get_yearly_performance.py stock data show how a stock did in a given year. cli active read-only  ./get_yearly_performance.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Yearly performance</h3>
+            <div class="path-row">
+              <a class="path-chip" href="get_yearly_performance.py">get_yearly_performance.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Show how a stock did in a given year.</p>
+        <div class="cmds"><div class="cmd-row"><code>./get_yearly_performance.py</code><button class="copy-btn" type="button" data-cmd="./get_yearly_performance.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+      </div>
+    </section>
+    <section class="topic-section" data-topic-section="screeners_and_calculators" id="topic-screeners_and_calculators">
+      <div class="topic-header">
+        <div>
+          <h2>Screeners and calculators <span class="topic-count">(5)</span></h2>
+          <p class="topic-summary"></p>
+        </div>
+      </div>
+      <div class="card-grid">
+        
+      <article class="card" id="tool-value_screener_py"
+               data-topic="screeners_and_calculators"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="value screener value_screener.py screeners and calculators screen stocks against value criteria. cli active mutating  ./value_screener.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Value screener</h3>
+            <div class="path-row">
+              <a class="path-chip" href="value_screener.py">value_screener.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Screen stocks against value criteria.</p>
+        <div class="cmds"><div class="cmd-row"><code>./value_screener.py</code><button class="copy-btn" type="button" data-cmd="./value_screener.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-value_price_screener_py"
+               data-topic="screeners_and_calculators"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="low p/e or p/b dividend screener value_price_screener.py screeners and calculators find cheap s&amp;p 500 dividend payers for a year. cli active mutating  ./value_price_screener.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Low P/E or P/B dividend screener</h3>
+            <div class="path-row">
+              <a class="path-chip" href="value_price_screener.py">value_price_screener.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Find cheap S&amp;P 500 dividend payers for a year.</p>
+        <div class="cmds"><div class="cmd-row"><code>./value_price_screener.py</code><button class="copy-btn" type="button" data-cmd="./value_price_screener.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-value_screener_peak_drawdown_py"
+               data-topic="screeners_and_calculators"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="drawdown screener value_screener_peak_drawdown.py screeners and calculators find s&amp;p 500 stocks far below their peak. cli active mutating  ./value_screener_peak_drawdown.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Drawdown screener</h3>
+            <div class="path-row">
+              <a class="path-chip" href="value_screener_peak_drawdown.py">value_screener_peak_drawdown.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Find S&amp;P 500 stocks far below their peak.</p>
+        <div class="cmds"><div class="cmd-row"><code>./value_screener_peak_drawdown.py</code><button class="copy-btn" type="button" data-cmd="./value_screener_peak_drawdown.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-screen_sh"
+               data-topic="screeners_and_calculators"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="near-miss screen screen.sh screeners and calculators run the value screener and show stocks meeting 7 of 8 criteria. cli active mutating  bash screen.sh  ">
+        <div class="card-head">
+          <div>
+            <h3>Near-miss screen</h3>
+            <div class="path-row">
+              <a class="path-chip" href="screen.sh">screen.sh</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Run the value screener and show stocks meeting 7 of 8 criteria.</p>
+        <div class="cmds"><div class="cmd-row"><code>bash screen.sh</code><button class="copy-btn" type="button" data-cmd="bash screen.sh" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-solve-for-x_py"
+               data-topic="screeners_and_calculators"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="cli"
+               data-search="percentage solver solve-for-x.py screeners and calculators solve rate, base or result when two are known. cli active read-only  ./solve-for-x.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Percentage solver</h3>
+            <div class="path-row">
+              <a class="path-chip" href="solve-for-x.py">solve-for-x.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Solve rate, base or result when two are known.</p>
+        <div class="cmds"><div class="cmd-row"><code>./solve-for-x.py</code><button class="copy-btn" type="button" data-cmd="./solve-for-x.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+      </div>
+    </section>
+    <section class="topic-section" data-topic-section="bonds_and_treasuries" id="topic-bonds_and_treasuries">
+      <div class="topic-header">
+        <div>
+          <h2>Bonds and Treasuries <span class="topic-count">(13)</span></h2>
+          <p class="topic-summary"></p>
+        </div>
+      </div>
+      <div class="card-grid">
+        
+      <article class="card" id="tool-bond-analytics_bond_market_analyzer_py"
+               data-topic="bonds_and_treasuries"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="treasury analyzer bond-analytics/bond_market_analyzer.py bonds and treasuries fetch and track secondary-market treasury pricing by cusip. cli active mutating  ./bond-analytics/bond_market_analyzer.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Treasury analyzer</h3>
+            <div class="path-row">
+              <a class="path-chip" href="bond-analytics/bond_market_analyzer.py">bond-analytics/bond_market_analyzer.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Fetch and track secondary-market Treasury pricing by CUSIP.</p>
+        <div class="cmds"><div class="cmd-row"><code>./bond-analytics/bond_market_analyzer.py</code><button class="copy-btn" type="button" data-cmd="./bond-analytics/bond_market_analyzer.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-bond-analytics_bond_market_analyzer_viewer_py"
+               data-topic="bonds_and_treasuries"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="cli"
+               data-search="treasury data viewer bond-analytics/bond_market_analyzer_viewer.py bonds and treasuries display saved treasury bond data. cli active read-only  ./bond-analytics/bond_market_analyzer_viewer.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Treasury data viewer</h3>
+            <div class="path-row">
+              <a class="path-chip" href="bond-analytics/bond_market_analyzer_viewer.py">bond-analytics/bond_market_analyzer_viewer.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Display saved Treasury bond data.</p>
+        <div class="cmds"><div class="cmd-row"><code>./bond-analytics/bond_market_analyzer_viewer.py</code><button class="copy-btn" type="button" data-cmd="./bond-analytics/bond_market_analyzer_viewer.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-bond-analytics_bond_price_server_py"
+               data-topic="bonds_and_treasuries"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="bond price chart bond-analytics/bond_price_server.py bonds and treasuries serve a price comparison chart in the browser. cli active mutating  ./bond-analytics/bond_price_server.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Bond price chart</h3>
+            <div class="path-row">
+              <a class="path-chip" href="bond-analytics/bond_price_server.py">bond-analytics/bond_price_server.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Serve a price comparison chart in the browser.</p>
+        <div class="cmds"><div class="cmd-row"><code>./bond-analytics/bond_price_server.py</code><button class="copy-btn" type="button" data-cmd="./bond-analytics/bond_price_server.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-bond-analytics_bond_return_calc_py"
+               data-topic="bonds_and_treasuries"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="bond return calculator bond-analytics/bond_return_calc.py bonds and treasuries evaluate a secondary-market bond. cli active mutating  ./bond-analytics/bond_return_calc.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Bond return calculator</h3>
+            <div class="path-row">
+              <a class="path-chip" href="bond-analytics/bond_return_calc.py">bond-analytics/bond_return_calc.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Evaluate a secondary-market bond.</p>
+        <div class="cmds"><div class="cmd-row"><code>./bond-analytics/bond_return_calc.py</code><button class="copy-btn" type="button" data-cmd="./bond-analytics/bond_return_calc.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-bond-analytics_calculate_YTW_py"
+               data-topic="bonds_and_treasuries"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="cli"
+               data-search="yield to worst bond-analytics/calculate_ytw.py bonds and treasuries calculate yield to worst. cli active read-only  ./bond-analytics/calculate_ytw.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Yield to worst</h3>
+            <div class="path-row">
+              <a class="path-chip" href="bond-analytics/calculate_YTW.py">bond-analytics/calculate_YTW.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Calculate yield to worst.</p>
+        <div class="cmds"><div class="cmd-row"><code>./bond-analytics/calculate_YTW.py</code><button class="copy-btn" type="button" data-cmd="./bond-analytics/calculate_YTW.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-bond-analytics_get_bond_yield_py"
+               data-topic="bonds_and_treasuries"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="cli"
+               data-search="treasury yields bond-analytics/get_bond_yield.py bonds and treasuries show treasury yields for a duration and date. cli active read-only  ./bond-analytics/get_bond_yield.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Treasury yields</h3>
+            <div class="path-row">
+              <a class="path-chip" href="bond-analytics/get_bond_yield.py">bond-analytics/get_bond_yield.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Show Treasury yields for a duration and date.</p>
+        <div class="cmds"><div class="cmd-row"><code>./bond-analytics/get_bond_yield.py</code><button class="copy-btn" type="button" data-cmd="./bond-analytics/get_bond_yield.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-bond-analytics_treasury_total_payout_py"
+               data-topic="bonds_and_treasuries"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="cli"
+               data-search="total payout bond-analytics/treasury_total_payout.py bonds and treasuries total cash return of a treasury to maturity. cli active read-only  ./bond-analytics/treasury_total_payout.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Total payout</h3>
+            <div class="path-row">
+              <a class="path-chip" href="bond-analytics/treasury_total_payout.py">bond-analytics/treasury_total_payout.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Total cash return of a Treasury to maturity.</p>
+        <div class="cmds"><div class="cmd-row"><code>./bond-analytics/treasury_total_payout.py</code><button class="copy-btn" type="button" data-cmd="./bond-analytics/treasury_total_payout.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-bond-analytics_generate_auction_calendar_py"
+               data-topic="bonds_and_treasuries"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="auction calendar bond-analytics/generate_auction_calendar.py bonds and treasuries make a calendar file of treasury auctions. cli active mutating  ./bond-analytics/generate_auction_calendar.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Auction calendar</h3>
+            <div class="path-row">
+              <a class="path-chip" href="bond-analytics/generate_auction_calendar.py">bond-analytics/generate_auction_calendar.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Make a calendar file of Treasury auctions.</p>
+        <div class="cmds"><div class="cmd-row"><code>./bond-analytics/generate_auction_calendar.py</code><button class="copy-btn" type="button" data-cmd="./bond-analytics/generate_auction_calendar.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-bond-analytics_bond_alert_py"
+               data-topic="bonds_and_treasuries"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="yield threshold alert bond-analytics/bond_alert.py bonds and treasuries email when yields pass set levels. cli active mutating  ./bond-analytics/bond_alert.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Yield threshold alert</h3>
+            <div class="path-row">
+              <a class="path-chip" href="bond-analytics/bond_alert.py">bond-analytics/bond_alert.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Email when yields pass set levels.</p>
+        <div class="cmds"><div class="cmd-row"><code>./bond-analytics/bond_alert.py</code><button class="copy-btn" type="button" data-cmd="./bond-analytics/bond_alert.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-bond-analytics_bond_yield_high_alert_py"
+               data-topic="bonds_and_treasuries"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="new yield high alert bond-analytics/bond_yield_high_alert.py bonds and treasuries alert with sound when a yield passes its recent high. cli active mutating  ./bond-analytics/bond_yield_high_alert.py  ">
+        <div class="card-head">
+          <div>
+            <h3>New yield high alert</h3>
+            <div class="path-row">
+              <a class="path-chip" href="bond-analytics/bond_yield_high_alert.py">bond-analytics/bond_yield_high_alert.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Alert with sound when a yield passes its recent high.</p>
+        <div class="cmds"><div class="cmd-row"><code>./bond-analytics/bond_yield_high_alert.py</code><button class="copy-btn" type="button" data-cmd="./bond-analytics/bond_yield_high_alert.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-bond-analytics_bond_price_email_py"
+               data-topic="bonds_and_treasuries"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="bond price email bond-analytics/bond_price_email.py bonds and treasuries email live prices for chosen cusips on a schedule. cli active mutating  ./bond-analytics/bond_price_email.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Bond price email</h3>
+            <div class="path-row">
+              <a class="path-chip" href="bond-analytics/bond_price_email.py">bond-analytics/bond_price_email.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Email live prices for chosen CUSIPs on a schedule.</p>
+        <div class="cmds"><div class="cmd-row"><code>./bond-analytics/bond_price_email.py</code><button class="copy-btn" type="button" data-cmd="./bond-analytics/bond_price_email.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-bond-analytics_setup_daily_fetch_launchd_py"
+               data-topic="bonds_and_treasuries"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="daily fetch schedule bond-analytics/setup_daily_fetch_launchd.py bonds and treasuries install the daily price fetch job. cli active mutating  python3 bond-analytics/setup_daily_fetch_launchd.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Daily fetch schedule</h3>
+            <div class="path-row">
+              <a class="path-chip" href="bond-analytics/setup_daily_fetch_launchd.py">bond-analytics/setup_daily_fetch_launchd.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Install the daily price fetch job.</p>
+        <div class="cmds"><div class="cmd-row"><code>python3 bond-analytics/setup_daily_fetch_launchd.py</code><button class="copy-btn" type="button" data-cmd="python3 bond-analytics/setup_daily_fetch_launchd.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-bond-analytics_finra_bond_fetcher_py"
+               data-topic="bonds_and_treasuries"
+               data-status="retired"
+               data-safety="read-only"
+               data-kind="cli"
+               data-search="finra fetcher (dormant) bond-analytics/finra_bond_fetcher.py bonds and treasuries the superseded finra data source. cli retired read-only  python3 bond-analytics/finra_bond_fetcher.py  ">
+        <div class="card-head">
+          <div>
+            <h3>FINRA fetcher (dormant)</h3>
+            <div class="path-row">
+              <a class="path-chip" href="bond-analytics/finra_bond_fetcher.py">bond-analytics/finra_bond_fetcher.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            <span class="badge badge-retired">Retired</span>
+            
+          </div>
+        </div>
+        <p class="when">The superseded FINRA data source.</p>
+        <div class="cmds"><div class="cmd-row"><code>python3 bond-analytics/finra_bond_fetcher.py</code><button class="copy-btn" type="button" data-cmd="python3 bond-analytics/finra_bond_fetcher.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+      </div>
+    </section>
+    <section class="topic-section" data-topic-section="quote_server" id="topic-quote_server">
+      <div class="topic-header">
+        <div>
+          <h2>Quote server <span class="topic-count">(13)</span></h2>
+          <p class="topic-summary"></p>
+        </div>
+      </div>
+      <div class="card-grid">
+        
+      <article class="card" id="tool-quote_server_scripts_run_quote_server_py"
+               data-topic="quote_server"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="quote server quote_server/scripts/run_quote_server.py quote server serve cached stock and bond prices to spreadsheets. cli active mutating  ./quote_server/scripts/run_quote_server.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Quote server</h3>
+            <div class="path-row">
+              <a class="path-chip" href="quote_server/scripts/run_quote_server.py">quote_server/scripts/run_quote_server.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Serve cached stock and bond prices to spreadsheets.</p>
+        <div class="cmds"><div class="cmd-row"><code>./quote_server/scripts/run_quote_server.py</code><button class="copy-btn" type="button" data-cmd="./quote_server/scripts/run_quote_server.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-quote_server_scripts_start_quote_server_sh"
+               data-topic="quote_server"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="start quote server quote_server/scripts/start_quote_server.sh quote server run the server in the foreground. cli active mutating  ./quote_server/scripts/start_quote_server.sh  ">
+        <div class="card-head">
+          <div>
+            <h3>Start quote server</h3>
+            <div class="path-row">
+              <a class="path-chip" href="quote_server/scripts/start_quote_server.sh">quote_server/scripts/start_quote_server.sh</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Run the server in the foreground.</p>
+        <div class="cmds"><div class="cmd-row"><code>./quote_server/scripts/start_quote_server.sh</code><button class="copy-btn" type="button" data-cmd="./quote_server/scripts/start_quote_server.sh" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-quote_server_scripts_setup_sh"
+               data-topic="quote_server"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="quote server setup quote_server/scripts/setup.sh quote server create the environment and install dependencies. cli active mutating  ./quote_server/scripts/setup.sh  ">
+        <div class="card-head">
+          <div>
+            <h3>Quote server setup</h3>
+            <div class="path-row">
+              <a class="path-chip" href="quote_server/scripts/setup.sh">quote_server/scripts/setup.sh</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Create the environment and install dependencies.</p>
+        <div class="cmds"><div class="cmd-row"><code>./quote_server/scripts/setup.sh</code><button class="copy-btn" type="button" data-cmd="./quote_server/scripts/setup.sh" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-quote_server_scripts_check_quote_server_py"
+               data-topic="quote_server"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="cli"
+               data-search="quote server check quote_server/scripts/check_quote_server.py quote server report whether the background service is healthy. cli active read-only  ./quote_server/scripts/check_quote_server.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Quote server check</h3>
+            <div class="path-row">
+              <a class="path-chip" href="quote_server/scripts/check_quote_server.py">quote_server/scripts/check_quote_server.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Report whether the background service is healthy.</p>
+        <div class="cmds"><div class="cmd-row"><code>./quote_server/scripts/check_quote_server.py</code><button class="copy-btn" type="button" data-cmd="./quote_server/scripts/check_quote_server.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-quote_server_scripts_install_launch_agent_py"
+               data-topic="quote_server"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="quote server login service quote_server/scripts/install_launch_agent.py quote server install or remove the start-at-login service. cli active mutating  ./quote_server/scripts/install_launch_agent.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Quote server login service</h3>
+            <div class="path-row">
+              <a class="path-chip" href="quote_server/scripts/install_launch_agent.py">quote_server/scripts/install_launch_agent.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Install or remove the start-at-login service.</p>
+        <div class="cmds"><div class="cmd-row"><code>./quote_server/scripts/install_launch_agent.py</code><button class="copy-btn" type="button" data-cmd="./quote_server/scripts/install_launch_agent.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-quote_server_scripts_install_calc_integration_py"
+               data-topic="quote_server"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="calc integration quote_server/scripts/install_calc_integration.py quote server install or remove the getquote function in libreoffice. cli active mutating  ./quote_server/scripts/install_calc_integration.py  ">
+        <div class="card-head">
+          <div>
+            <h3>Calc integration</h3>
+            <div class="path-row">
+              <a class="path-chip" href="quote_server/scripts/install_calc_integration.py">quote_server/scripts/install_calc_integration.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Install or remove the GETQUOTE function in LibreOffice.</p>
+        <div class="cmds"><div class="cmd-row"><code>./quote_server/scripts/install_calc_integration.py</code><button class="copy-btn" type="button" data-cmd="./quote_server/scripts/install_calc_integration.py" title="Copy command">Copy</button></div></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-quote_server_app_py"
+               data-topic="quote_server"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="library"
+               data-search="quote server api quote_server/app.py quote server http routes of the quote server. library active read-only    ">
+        <div class="card-head">
+          <div>
+            <h3>Quote server API</h3>
+            <div class="path-row">
+              <a class="path-chip" href="quote_server/app.py">quote_server/app.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">Library</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">HTTP routes of the quote server.</p>
+        <div class="cmds"></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-quote_server_cache_py"
+               data-topic="quote_server"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="library"
+               data-search="quote cache quote_server/cache.py quote server cache with disk persistence. library active mutating    ">
+        <div class="card-head">
+          <div>
+            <h3>Quote cache</h3>
+            <div class="path-row">
+              <a class="path-chip" href="quote_server/cache.py">quote_server/cache.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">Library</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Cache with disk persistence.</p>
+        <div class="cmds"></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-quote_server_providers_py"
+               data-topic="quote_server"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="library"
+               data-search="price providers quote_server/providers.py quote server upstream price lookups. library active read-only    ">
+        <div class="card-head">
+          <div>
+            <h3>Price providers</h3>
+            <div class="path-row">
+              <a class="path-chip" href="quote_server/providers.py">quote_server/providers.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">Library</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Upstream price lookups.</p>
+        <div class="cmds"></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-quote_server_refresher_py"
+               data-topic="quote_server"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="library"
+               data-search="quote refresher quote_server/refresher.py quote server keeps cached quotes current. library active mutating    ">
+        <div class="card-head">
+          <div>
+            <h3>Quote refresher</h3>
+            <div class="path-row">
+              <a class="path-chip" href="quote_server/refresher.py">quote_server/refresher.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">Library</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Keeps cached quotes current.</p>
+        <div class="cmds"></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-quote_server_symbols_py"
+               data-topic="quote_server"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="library"
+               data-search="symbol classifier quote_server/symbols.py quote server tells a ticker from a cusip. library active read-only    ">
+        <div class="card-head">
+          <div>
+            <h3>Symbol classifier</h3>
+            <div class="path-row">
+              <a class="path-chip" href="quote_server/symbols.py">quote_server/symbols.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">Library</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Tells a ticker from a CUSIP.</p>
+        <div class="cmds"></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-quote_server_watchdog_py"
+               data-topic="quote_server"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="library"
+               data-search="refresh watchdog quote_server/watchdog.py quote server restarts a server that stopped refreshing. library active mutating    ">
+        <div class="card-head">
+          <div>
+            <h3>Refresh watchdog</h3>
+            <div class="path-row">
+              <a class="path-chip" href="quote_server/watchdog.py">quote_server/watchdog.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">Library</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Restarts a server that stopped refreshing.</p>
+        <div class="cmds"></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-quote_server_libreoffice_calc_quote_client_py"
+               data-topic="quote_server"
+               data-status="active"
+               data-safety="read-only"
+               data-kind="library"
+               data-search="calc client quote_server/libreoffice/calc_quote_client.py quote server lookup functions libreoffice loads. library active read-only    ">
+        <div class="card-head">
+          <div>
+            <h3>Calc client</h3>
+            <div class="path-row">
+              <a class="path-chip" href="quote_server/libreoffice/calc_quote_client.py">quote_server/libreoffice/calc_quote_client.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">Library</span>
+            <span class="badge badge-readonly">Read-Only</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Lookup functions LibreOffice loads.</p>
+        <div class="cmds"></div>
+        
+        
+      </article>
+      </div>
+    </section>
+    <section class="topic-section" data-topic-section="libreoffice_macros" id="topic-libreoffice_macros">
+      <div class="topic-header">
+        <div>
+          <h2>LibreOffice macros <span class="topic-count">(5)</span></h2>
+          <p class="topic-summary"></p>
+        </div>
+      </div>
+      <div class="card-grid">
+        
+      <article class="card" id="tool-macros_forward_pe_macro_py"
+               data-topic="libreoffice_macros"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="forward p/e macro macros/forward_pe_macro.py libreoffice macros fill forward p/e into a spreadsheet. cli active mutating    ">
+        <div class="card-head">
+          <div>
+            <h3>Forward P/E macro</h3>
+            <div class="path-row">
+              <a class="path-chip" href="macros/forward_pe_macro.py">macros/forward_pe_macro.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Fill forward P/E into a spreadsheet.</p>
+        <div class="cmds"></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-macros_get_dividend_macro_py"
+               data-topic="libreoffice_macros"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="dividend macro macros/get_dividend_macro.py libreoffice macros fill dividend yield into a spreadsheet. cli active mutating    ">
+        <div class="card-head">
+          <div>
+            <h3>Dividend macro</h3>
+            <div class="path-row">
+              <a class="path-chip" href="macros/get_dividend_macro.py">macros/get_dividend_macro.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Fill dividend yield into a spreadsheet.</p>
+        <div class="cmds"></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-macros_get_ex_dividend_macro_py"
+               data-topic="libreoffice_macros"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="ex-dividend macro macros/get_ex_dividend_macro.py libreoffice macros fill ex-dividend dates into a spreadsheet. cli active mutating    ">
+        <div class="card-head">
+          <div>
+            <h3>Ex-dividend macro</h3>
+            <div class="path-row">
+              <a class="path-chip" href="macros/get_ex_dividend_macro.py">macros/get_ex_dividend_macro.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Fill ex-dividend dates into a spreadsheet.</p>
+        <div class="cmds"></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-macros_get_fair_value_macro_py"
+               data-topic="libreoffice_macros"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="fair value macro macros/get_fair_value_macro.py libreoffice macros fill fair value into a spreadsheet. cli active mutating    ">
+        <div class="card-head">
+          <div>
+            <h3>Fair value macro</h3>
+            <div class="path-row">
+              <a class="path-chip" href="macros/get_fair_value_macro.py">macros/get_fair_value_macro.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Fill fair value into a spreadsheet.</p>
+        <div class="cmds"></div>
+        
+        
+      </article>
+
+      <article class="card" id="tool-macros_get_pb_macro_py"
+               data-topic="libreoffice_macros"
+               data-status="active"
+               data-safety="mutating"
+               data-kind="cli"
+               data-search="price to book macro macros/get_pb_macro.py libreoffice macros fill price-to-book into a spreadsheet. cli active mutating    ">
+        <div class="card-head">
+          <div>
+            <h3>Price to book macro</h3>
+            <div class="path-row">
+              <a class="path-chip" href="macros/get_pb_macro.py">macros/get_pb_macro.py</a>
+              
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-kind">CLI</span>
+            <span class="badge badge-mutating">Changes State</span>
+            
+            
+          </div>
+        </div>
+        <p class="when">Fill price-to-book into a spreadsheet.</p>
+        <div class="cmds"></div>
+        
+        
+      </article>
+      </div>
+    </section>
+    </main>
+
+    <div id="table-view" class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Topic</th>
+            <th>Kind</th>
+            <th>Platforms</th>
+            <th>When to use</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr data-topic="stock_data" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="dividend yield get_dividend.py stock data get dividend yield for tickers, optionally written to a file. cli active mutating  ./get_dividend.py">
+            <td><strong>Dividend yield</strong><br><a class="path-chip" href="get_dividend.py">get_dividend.py</a></td>
+            <td>Stock data</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Get dividend yield for tickers, optionally written to a file.</td>
+            <td><code>./get_dividend.py</code></td>
+          </tr>
+          <tr data-topic="stock_data" data-status="active"
+              data-safety="read-only" data-kind="cli"
+              data-search="ex-dividend date get_ex_dividend.py stock data get a ticker&#x27;s ex-dividend date. cli active read-only  ./get_ex_dividend.py">
+            <td><strong>Ex-dividend date</strong><br><a class="path-chip" href="get_ex_dividend.py">get_ex_dividend.py</a></td>
+            <td>Stock data</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Get a ticker&#x27;s ex-dividend date.</td>
+            <td><code>./get_ex_dividend.py</code></td>
+          </tr>
+          <tr data-topic="stock_data" data-status="active"
+              data-safety="read-only" data-kind="cli"
+              data-search="earnings date get_earnings_date.py stock data get a ticker&#x27;s next earnings date. cli active read-only  ./get_earnings_date.py">
+            <td><strong>Earnings date</strong><br><a class="path-chip" href="get_earnings_date.py">get_earnings_date.py</a></td>
+            <td>Stock data</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Get a ticker&#x27;s next earnings date.</td>
+            <td><code>./get_earnings_date.py</code></td>
+          </tr>
+          <tr data-topic="stock_data" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="fair value get_fair_value.py stock data get fair value estimates, optionally written to a file. cli active mutating  ./get_fair_value.py">
+            <td><strong>Fair value</strong><br><a class="path-chip" href="get_fair_value.py">get_fair_value.py</a></td>
+            <td>Stock data</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Get fair value estimates, optionally written to a file.</td>
+            <td><code>./get_fair_value.py</code></td>
+          </tr>
+          <tr data-topic="stock_data" data-status="active"
+              data-safety="read-only" data-kind="cli"
+              data-search="forward p/e get_forwardpe.py stock data get a ticker&#x27;s forward p/e. cli active read-only  ./get_forwardpe.py">
+            <td><strong>Forward P/E</strong><br><a class="path-chip" href="get_forwardpe.py">get_forwardpe.py</a></td>
+            <td>Stock data</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Get a ticker&#x27;s forward P/E.</td>
+            <td><code>./get_forwardpe.py</code></td>
+          </tr>
+          <tr data-topic="stock_data" data-status="active"
+              data-safety="read-only" data-kind="cli"
+              data-search="price to book get_pb.py stock data get a ticker&#x27;s price-to-book ratio. cli active read-only  ./get_pb.py">
+            <td><strong>Price to book</strong><br><a class="path-chip" href="get_pb.py">get_pb.py</a></td>
+            <td>Stock data</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Get a ticker&#x27;s price-to-book ratio.</td>
+            <td><code>./get_pb.py</code></td>
+          </tr>
+          <tr data-topic="stock_data" data-status="active"
+              data-safety="read-only" data-kind="cli"
+              data-search="projected free cash flow get_projected_fcf.py stock data get projected free cash flow from gurufocus. cli active read-only  ./get_projected_fcf.py">
+            <td><strong>Projected free cash flow</strong><br><a class="path-chip" href="get_projected_fcf.py">get_projected_fcf.py</a></td>
+            <td>Stock data</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Get projected free cash flow from GuruFocus.</td>
+            <td><code>./get_projected_fcf.py</code></td>
+          </tr>
+          <tr data-topic="stock_data" data-status="active"
+              data-safety="read-only" data-kind="cli"
+              data-search="price history download get_ticker_range.py stock data download recent prices for a fixed list of tickers. cli active read-only  ./get_ticker_range.py">
+            <td><strong>Price history download</strong><br><a class="path-chip" href="get_ticker_range.py">get_ticker_range.py</a></td>
+            <td>Stock data</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Download recent prices for a fixed list of tickers.</td>
+            <td><code>./get_ticker_range.py</code></td>
+          </tr>
+          <tr data-topic="stock_data" data-status="active"
+              data-safety="read-only" data-kind="cli"
+              data-search="yearly performance get_yearly_performance.py stock data show how a stock did in a given year. cli active read-only  ./get_yearly_performance.py">
+            <td><strong>Yearly performance</strong><br><a class="path-chip" href="get_yearly_performance.py">get_yearly_performance.py</a></td>
+            <td>Stock data</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Show how a stock did in a given year.</td>
+            <td><code>./get_yearly_performance.py</code></td>
+          </tr>
+          <tr data-topic="screeners_and_calculators" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="value screener value_screener.py screeners and calculators screen stocks against value criteria. cli active mutating  ./value_screener.py">
+            <td><strong>Value screener</strong><br><a class="path-chip" href="value_screener.py">value_screener.py</a></td>
+            <td>Screeners and calculators</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Screen stocks against value criteria.</td>
+            <td><code>./value_screener.py</code></td>
+          </tr>
+          <tr data-topic="screeners_and_calculators" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="low p/e or p/b dividend screener value_price_screener.py screeners and calculators find cheap s&amp;p 500 dividend payers for a year. cli active mutating  ./value_price_screener.py">
+            <td><strong>Low P/E or P/B dividend screener</strong><br><a class="path-chip" href="value_price_screener.py">value_price_screener.py</a></td>
+            <td>Screeners and calculators</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Find cheap S&amp;P 500 dividend payers for a year.</td>
+            <td><code>./value_price_screener.py</code></td>
+          </tr>
+          <tr data-topic="screeners_and_calculators" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="drawdown screener value_screener_peak_drawdown.py screeners and calculators find s&amp;p 500 stocks far below their peak. cli active mutating  ./value_screener_peak_drawdown.py">
+            <td><strong>Drawdown screener</strong><br><a class="path-chip" href="value_screener_peak_drawdown.py">value_screener_peak_drawdown.py</a></td>
+            <td>Screeners and calculators</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Find S&amp;P 500 stocks far below their peak.</td>
+            <td><code>./value_screener_peak_drawdown.py</code></td>
+          </tr>
+          <tr data-topic="screeners_and_calculators" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="near-miss screen screen.sh screeners and calculators run the value screener and show stocks meeting 7 of 8 criteria. cli active mutating  bash screen.sh">
+            <td><strong>Near-miss screen</strong><br><a class="path-chip" href="screen.sh">screen.sh</a></td>
+            <td>Screeners and calculators</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Run the value screener and show stocks meeting 7 of 8 criteria.</td>
+            <td><code>bash screen.sh</code></td>
+          </tr>
+          <tr data-topic="screeners_and_calculators" data-status="active"
+              data-safety="read-only" data-kind="cli"
+              data-search="percentage solver solve-for-x.py screeners and calculators solve rate, base or result when two are known. cli active read-only  ./solve-for-x.py">
+            <td><strong>Percentage solver</strong><br><a class="path-chip" href="solve-for-x.py">solve-for-x.py</a></td>
+            <td>Screeners and calculators</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Solve rate, base or result when two are known.</td>
+            <td><code>./solve-for-x.py</code></td>
+          </tr>
+          <tr data-topic="bonds_and_treasuries" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="treasury analyzer bond-analytics/bond_market_analyzer.py bonds and treasuries fetch and track secondary-market treasury pricing by cusip. cli active mutating  ./bond-analytics/bond_market_analyzer.py">
+            <td><strong>Treasury analyzer</strong><br><a class="path-chip" href="bond-analytics/bond_market_analyzer.py">bond-analytics/bond_market_analyzer.py</a></td>
+            <td>Bonds and Treasuries</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Fetch and track secondary-market Treasury pricing by CUSIP.</td>
+            <td><code>./bond-analytics/bond_market_analyzer.py</code></td>
+          </tr>
+          <tr data-topic="bonds_and_treasuries" data-status="active"
+              data-safety="read-only" data-kind="cli"
+              data-search="treasury data viewer bond-analytics/bond_market_analyzer_viewer.py bonds and treasuries display saved treasury bond data. cli active read-only  ./bond-analytics/bond_market_analyzer_viewer.py">
+            <td><strong>Treasury data viewer</strong><br><a class="path-chip" href="bond-analytics/bond_market_analyzer_viewer.py">bond-analytics/bond_market_analyzer_viewer.py</a></td>
+            <td>Bonds and Treasuries</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Display saved Treasury bond data.</td>
+            <td><code>./bond-analytics/bond_market_analyzer_viewer.py</code></td>
+          </tr>
+          <tr data-topic="bonds_and_treasuries" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="bond price chart bond-analytics/bond_price_server.py bonds and treasuries serve a price comparison chart in the browser. cli active mutating  ./bond-analytics/bond_price_server.py">
+            <td><strong>Bond price chart</strong><br><a class="path-chip" href="bond-analytics/bond_price_server.py">bond-analytics/bond_price_server.py</a></td>
+            <td>Bonds and Treasuries</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Serve a price comparison chart in the browser.</td>
+            <td><code>./bond-analytics/bond_price_server.py</code></td>
+          </tr>
+          <tr data-topic="bonds_and_treasuries" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="bond return calculator bond-analytics/bond_return_calc.py bonds and treasuries evaluate a secondary-market bond. cli active mutating  ./bond-analytics/bond_return_calc.py">
+            <td><strong>Bond return calculator</strong><br><a class="path-chip" href="bond-analytics/bond_return_calc.py">bond-analytics/bond_return_calc.py</a></td>
+            <td>Bonds and Treasuries</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Evaluate a secondary-market bond.</td>
+            <td><code>./bond-analytics/bond_return_calc.py</code></td>
+          </tr>
+          <tr data-topic="bonds_and_treasuries" data-status="active"
+              data-safety="read-only" data-kind="cli"
+              data-search="yield to worst bond-analytics/calculate_ytw.py bonds and treasuries calculate yield to worst. cli active read-only  ./bond-analytics/calculate_ytw.py">
+            <td><strong>Yield to worst</strong><br><a class="path-chip" href="bond-analytics/calculate_YTW.py">bond-analytics/calculate_YTW.py</a></td>
+            <td>Bonds and Treasuries</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Calculate yield to worst.</td>
+            <td><code>./bond-analytics/calculate_YTW.py</code></td>
+          </tr>
+          <tr data-topic="bonds_and_treasuries" data-status="active"
+              data-safety="read-only" data-kind="cli"
+              data-search="treasury yields bond-analytics/get_bond_yield.py bonds and treasuries show treasury yields for a duration and date. cli active read-only  ./bond-analytics/get_bond_yield.py">
+            <td><strong>Treasury yields</strong><br><a class="path-chip" href="bond-analytics/get_bond_yield.py">bond-analytics/get_bond_yield.py</a></td>
+            <td>Bonds and Treasuries</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Show Treasury yields for a duration and date.</td>
+            <td><code>./bond-analytics/get_bond_yield.py</code></td>
+          </tr>
+          <tr data-topic="bonds_and_treasuries" data-status="active"
+              data-safety="read-only" data-kind="cli"
+              data-search="total payout bond-analytics/treasury_total_payout.py bonds and treasuries total cash return of a treasury to maturity. cli active read-only  ./bond-analytics/treasury_total_payout.py">
+            <td><strong>Total payout</strong><br><a class="path-chip" href="bond-analytics/treasury_total_payout.py">bond-analytics/treasury_total_payout.py</a></td>
+            <td>Bonds and Treasuries</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Total cash return of a Treasury to maturity.</td>
+            <td><code>./bond-analytics/treasury_total_payout.py</code></td>
+          </tr>
+          <tr data-topic="bonds_and_treasuries" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="auction calendar bond-analytics/generate_auction_calendar.py bonds and treasuries make a calendar file of treasury auctions. cli active mutating  ./bond-analytics/generate_auction_calendar.py">
+            <td><strong>Auction calendar</strong><br><a class="path-chip" href="bond-analytics/generate_auction_calendar.py">bond-analytics/generate_auction_calendar.py</a></td>
+            <td>Bonds and Treasuries</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Make a calendar file of Treasury auctions.</td>
+            <td><code>./bond-analytics/generate_auction_calendar.py</code></td>
+          </tr>
+          <tr data-topic="bonds_and_treasuries" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="yield threshold alert bond-analytics/bond_alert.py bonds and treasuries email when yields pass set levels. cli active mutating  ./bond-analytics/bond_alert.py">
+            <td><strong>Yield threshold alert</strong><br><a class="path-chip" href="bond-analytics/bond_alert.py">bond-analytics/bond_alert.py</a></td>
+            <td>Bonds and Treasuries</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Email when yields pass set levels.</td>
+            <td><code>./bond-analytics/bond_alert.py</code></td>
+          </tr>
+          <tr data-topic="bonds_and_treasuries" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="new yield high alert bond-analytics/bond_yield_high_alert.py bonds and treasuries alert with sound when a yield passes its recent high. cli active mutating  ./bond-analytics/bond_yield_high_alert.py">
+            <td><strong>New yield high alert</strong><br><a class="path-chip" href="bond-analytics/bond_yield_high_alert.py">bond-analytics/bond_yield_high_alert.py</a></td>
+            <td>Bonds and Treasuries</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Alert with sound when a yield passes its recent high.</td>
+            <td><code>./bond-analytics/bond_yield_high_alert.py</code></td>
+          </tr>
+          <tr data-topic="bonds_and_treasuries" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="bond price email bond-analytics/bond_price_email.py bonds and treasuries email live prices for chosen cusips on a schedule. cli active mutating  ./bond-analytics/bond_price_email.py">
+            <td><strong>Bond price email</strong><br><a class="path-chip" href="bond-analytics/bond_price_email.py">bond-analytics/bond_price_email.py</a></td>
+            <td>Bonds and Treasuries</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Email live prices for chosen CUSIPs on a schedule.</td>
+            <td><code>./bond-analytics/bond_price_email.py</code></td>
+          </tr>
+          <tr data-topic="bonds_and_treasuries" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="daily fetch schedule bond-analytics/setup_daily_fetch_launchd.py bonds and treasuries install the daily price fetch job. cli active mutating  python3 bond-analytics/setup_daily_fetch_launchd.py">
+            <td><strong>Daily fetch schedule</strong><br><a class="path-chip" href="bond-analytics/setup_daily_fetch_launchd.py">bond-analytics/setup_daily_fetch_launchd.py</a></td>
+            <td>Bonds and Treasuries</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Install the daily price fetch job.</td>
+            <td><code>python3 bond-analytics/setup_daily_fetch_launchd.py</code></td>
+          </tr>
+          <tr data-topic="bonds_and_treasuries" data-status="retired"
+              data-safety="read-only" data-kind="cli"
+              data-search="finra fetcher (dormant) bond-analytics/finra_bond_fetcher.py bonds and treasuries the superseded finra data source. cli retired read-only  python3 bond-analytics/finra_bond_fetcher.py">
+            <td><strong>FINRA fetcher (dormant)</strong><br><a class="path-chip" href="bond-analytics/finra_bond_fetcher.py">bond-analytics/finra_bond_fetcher.py</a></td>
+            <td>Bonds and Treasuries</td>
+            <td>CLI</td>
+            <td></td>
+            <td>The superseded FINRA data source.</td>
+            <td><code>python3 bond-analytics/finra_bond_fetcher.py</code></td>
+          </tr>
+          <tr data-topic="quote_server" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="quote server quote_server/scripts/run_quote_server.py quote server serve cached stock and bond prices to spreadsheets. cli active mutating  ./quote_server/scripts/run_quote_server.py">
+            <td><strong>Quote server</strong><br><a class="path-chip" href="quote_server/scripts/run_quote_server.py">quote_server/scripts/run_quote_server.py</a></td>
+            <td>Quote server</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Serve cached stock and bond prices to spreadsheets.</td>
+            <td><code>./quote_server/scripts/run_quote_server.py</code></td>
+          </tr>
+          <tr data-topic="quote_server" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="start quote server quote_server/scripts/start_quote_server.sh quote server run the server in the foreground. cli active mutating  ./quote_server/scripts/start_quote_server.sh">
+            <td><strong>Start quote server</strong><br><a class="path-chip" href="quote_server/scripts/start_quote_server.sh">quote_server/scripts/start_quote_server.sh</a></td>
+            <td>Quote server</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Run the server in the foreground.</td>
+            <td><code>./quote_server/scripts/start_quote_server.sh</code></td>
+          </tr>
+          <tr data-topic="quote_server" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="quote server setup quote_server/scripts/setup.sh quote server create the environment and install dependencies. cli active mutating  ./quote_server/scripts/setup.sh">
+            <td><strong>Quote server setup</strong><br><a class="path-chip" href="quote_server/scripts/setup.sh">quote_server/scripts/setup.sh</a></td>
+            <td>Quote server</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Create the environment and install dependencies.</td>
+            <td><code>./quote_server/scripts/setup.sh</code></td>
+          </tr>
+          <tr data-topic="quote_server" data-status="active"
+              data-safety="read-only" data-kind="cli"
+              data-search="quote server check quote_server/scripts/check_quote_server.py quote server report whether the background service is healthy. cli active read-only  ./quote_server/scripts/check_quote_server.py">
+            <td><strong>Quote server check</strong><br><a class="path-chip" href="quote_server/scripts/check_quote_server.py">quote_server/scripts/check_quote_server.py</a></td>
+            <td>Quote server</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Report whether the background service is healthy.</td>
+            <td><code>./quote_server/scripts/check_quote_server.py</code></td>
+          </tr>
+          <tr data-topic="quote_server" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="quote server login service quote_server/scripts/install_launch_agent.py quote server install or remove the start-at-login service. cli active mutating  ./quote_server/scripts/install_launch_agent.py">
+            <td><strong>Quote server login service</strong><br><a class="path-chip" href="quote_server/scripts/install_launch_agent.py">quote_server/scripts/install_launch_agent.py</a></td>
+            <td>Quote server</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Install or remove the start-at-login service.</td>
+            <td><code>./quote_server/scripts/install_launch_agent.py</code></td>
+          </tr>
+          <tr data-topic="quote_server" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="calc integration quote_server/scripts/install_calc_integration.py quote server install or remove the getquote function in libreoffice. cli active mutating  ./quote_server/scripts/install_calc_integration.py">
+            <td><strong>Calc integration</strong><br><a class="path-chip" href="quote_server/scripts/install_calc_integration.py">quote_server/scripts/install_calc_integration.py</a></td>
+            <td>Quote server</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Install or remove the GETQUOTE function in LibreOffice.</td>
+            <td><code>./quote_server/scripts/install_calc_integration.py</code></td>
+          </tr>
+          <tr data-topic="quote_server" data-status="active"
+              data-safety="read-only" data-kind="library"
+              data-search="quote server api quote_server/app.py quote server http routes of the quote server. library active read-only  ">
+            <td><strong>Quote server API</strong><br><a class="path-chip" href="quote_server/app.py">quote_server/app.py</a></td>
+            <td>Quote server</td>
+            <td>Library</td>
+            <td></td>
+            <td>HTTP routes of the quote server.</td>
+            <td><code></code></td>
+          </tr>
+          <tr data-topic="quote_server" data-status="active"
+              data-safety="mutating" data-kind="library"
+              data-search="quote cache quote_server/cache.py quote server cache with disk persistence. library active mutating  ">
+            <td><strong>Quote cache</strong><br><a class="path-chip" href="quote_server/cache.py">quote_server/cache.py</a></td>
+            <td>Quote server</td>
+            <td>Library</td>
+            <td></td>
+            <td>Cache with disk persistence.</td>
+            <td><code></code></td>
+          </tr>
+          <tr data-topic="quote_server" data-status="active"
+              data-safety="read-only" data-kind="library"
+              data-search="price providers quote_server/providers.py quote server upstream price lookups. library active read-only  ">
+            <td><strong>Price providers</strong><br><a class="path-chip" href="quote_server/providers.py">quote_server/providers.py</a></td>
+            <td>Quote server</td>
+            <td>Library</td>
+            <td></td>
+            <td>Upstream price lookups.</td>
+            <td><code></code></td>
+          </tr>
+          <tr data-topic="quote_server" data-status="active"
+              data-safety="mutating" data-kind="library"
+              data-search="quote refresher quote_server/refresher.py quote server keeps cached quotes current. library active mutating  ">
+            <td><strong>Quote refresher</strong><br><a class="path-chip" href="quote_server/refresher.py">quote_server/refresher.py</a></td>
+            <td>Quote server</td>
+            <td>Library</td>
+            <td></td>
+            <td>Keeps cached quotes current.</td>
+            <td><code></code></td>
+          </tr>
+          <tr data-topic="quote_server" data-status="active"
+              data-safety="read-only" data-kind="library"
+              data-search="symbol classifier quote_server/symbols.py quote server tells a ticker from a cusip. library active read-only  ">
+            <td><strong>Symbol classifier</strong><br><a class="path-chip" href="quote_server/symbols.py">quote_server/symbols.py</a></td>
+            <td>Quote server</td>
+            <td>Library</td>
+            <td></td>
+            <td>Tells a ticker from a CUSIP.</td>
+            <td><code></code></td>
+          </tr>
+          <tr data-topic="quote_server" data-status="active"
+              data-safety="mutating" data-kind="library"
+              data-search="refresh watchdog quote_server/watchdog.py quote server restarts a server that stopped refreshing. library active mutating  ">
+            <td><strong>Refresh watchdog</strong><br><a class="path-chip" href="quote_server/watchdog.py">quote_server/watchdog.py</a></td>
+            <td>Quote server</td>
+            <td>Library</td>
+            <td></td>
+            <td>Restarts a server that stopped refreshing.</td>
+            <td><code></code></td>
+          </tr>
+          <tr data-topic="quote_server" data-status="active"
+              data-safety="read-only" data-kind="library"
+              data-search="calc client quote_server/libreoffice/calc_quote_client.py quote server lookup functions libreoffice loads. library active read-only  ">
+            <td><strong>Calc client</strong><br><a class="path-chip" href="quote_server/libreoffice/calc_quote_client.py">quote_server/libreoffice/calc_quote_client.py</a></td>
+            <td>Quote server</td>
+            <td>Library</td>
+            <td></td>
+            <td>Lookup functions LibreOffice loads.</td>
+            <td><code></code></td>
+          </tr>
+          <tr data-topic="libreoffice_macros" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="forward p/e macro macros/forward_pe_macro.py libreoffice macros fill forward p/e into a spreadsheet. cli active mutating  ">
+            <td><strong>Forward P/E macro</strong><br><a class="path-chip" href="macros/forward_pe_macro.py">macros/forward_pe_macro.py</a></td>
+            <td>LibreOffice macros</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Fill forward P/E into a spreadsheet.</td>
+            <td><code></code></td>
+          </tr>
+          <tr data-topic="libreoffice_macros" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="dividend macro macros/get_dividend_macro.py libreoffice macros fill dividend yield into a spreadsheet. cli active mutating  ">
+            <td><strong>Dividend macro</strong><br><a class="path-chip" href="macros/get_dividend_macro.py">macros/get_dividend_macro.py</a></td>
+            <td>LibreOffice macros</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Fill dividend yield into a spreadsheet.</td>
+            <td><code></code></td>
+          </tr>
+          <tr data-topic="libreoffice_macros" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="ex-dividend macro macros/get_ex_dividend_macro.py libreoffice macros fill ex-dividend dates into a spreadsheet. cli active mutating  ">
+            <td><strong>Ex-dividend macro</strong><br><a class="path-chip" href="macros/get_ex_dividend_macro.py">macros/get_ex_dividend_macro.py</a></td>
+            <td>LibreOffice macros</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Fill ex-dividend dates into a spreadsheet.</td>
+            <td><code></code></td>
+          </tr>
+          <tr data-topic="libreoffice_macros" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="fair value macro macros/get_fair_value_macro.py libreoffice macros fill fair value into a spreadsheet. cli active mutating  ">
+            <td><strong>Fair value macro</strong><br><a class="path-chip" href="macros/get_fair_value_macro.py">macros/get_fair_value_macro.py</a></td>
+            <td>LibreOffice macros</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Fill fair value into a spreadsheet.</td>
+            <td><code></code></td>
+          </tr>
+          <tr data-topic="libreoffice_macros" data-status="active"
+              data-safety="mutating" data-kind="cli"
+              data-search="price to book macro macros/get_pb_macro.py libreoffice macros fill price-to-book into a spreadsheet. cli active mutating  ">
+            <td><strong>Price to book macro</strong><br><a class="path-chip" href="macros/get_pb_macro.py">macros/get_pb_macro.py</a></td>
+            <td>LibreOffice macros</td>
+            <td>CLI</td>
+            <td></td>
+            <td>Fill price-to-book into a spreadsheet.</td>
+            <td><code></code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="empty-state" class="empty-state">
+      No tools match the current filter. Clear the search or switch back to <strong>All Topics</strong>.
+    </div>
+
+    <section class="misc-box">
+      <h2>Other Directories &amp; Legacy Files</h2>
+      <table>
+        <thead><tr><th>Path</th><th>Role</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer class="page-footer">
+      <span>Generated from <a class="path-chip" href="tools_catalog.toml">tools_catalog.toml</a>.</span>
+      <span>Rebuild / check:</span>
+      <code>~/dev/infrastructure/scripts/build_tool_directory.py --root . &amp;&amp; ~/dev/infrastructure/scripts/build_tool_directory.py --root . --check</code>
+      <button class="copy-btn" type="button" data-cmd="~/dev/infrastructure/scripts/build_tool_directory.py --root . &amp;&amp; ~/dev/infrastructure/scripts/build_tool_directory.py --root . --check" title="Copy rebuild command">Copy</button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const searchEl = document.getElementById("search");
+      const cardsView = document.getElementById("cards-view");
+      const tableView = document.getElementById("table-view");
+      const emptyEl = document.getElementById("empty-state");
+      let activeTopic = "all";
+      let activeAttr = "all";
+      let viewMode = "cards";
+
+      function matches(el, q) {
+        if (activeTopic !== "all" && el.dataset.topic !== activeTopic) return false;
+        if (activeAttr !== "all") {
+          const [key, val] = activeAttr.split(":");
+          const actual = el.dataset[key] || "";
+          if (key === "kind") {
+            if (!actual.includes(val)) return false;
+          } else if (actual !== val) {
+            return false;
+          }
+        }
+        if (q && !(el.dataset.search || "").includes(q)) return false;
+        return true;
+      }
+
+      function applyFilters() {
+        const q = searchEl.value.trim().toLowerCase();
+        let visible = 0;
+
+        document.querySelectorAll(".card").forEach((card) => {
+          const show = matches(card, q);
+          card.classList.toggle("hidden", !show);
+          if (show) visible++;
+        });
+
+        document.querySelectorAll(".topic-section").forEach((sec) => {
+          const anyShown = sec.querySelector(".card:not(.hidden)") !== null;
+          sec.classList.toggle("hidden", !anyShown);
+        });
+
+        document.querySelectorAll("#table-view tbody tr").forEach((row) => {
+          row.classList.toggle("hidden", !matches(row, q));
+        });
+
+        emptyEl.style.display = visible === 0 ? "block" : "none";
+      }
+
+      document.querySelectorAll("[data-filter-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-filter-topic]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeTopic = btn.dataset.filterTopic;
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll("[data-filter-attr]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-filter-attr]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeAttr = btn.dataset.filterAttr;
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll("[data-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-view]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          viewMode = btn.dataset.view;
+          cardsView.style.display = viewMode === "cards" ? "block" : "none";
+          tableView.style.display = viewMode === "table" ? "block" : "none";
+        });
+      });
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.dataset.cmd || "";
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = "Copied";
+            setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+          } catch (_err) {
+            btn.textContent = "Failed";
+            setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+          }
+        });
+      });
+
+      searchEl.addEventListener("input", applyFilters);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== searchEl) {
+          e.preventDefault();
+          searchEl.focus();
+        } else if (e.key === "Escape" && document.activeElement === searchEl) {
+          searchEl.value = "";
+          applyFilters();
+          searchEl.blur();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
