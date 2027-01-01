@@ -1,5 +1,8 @@
 # Finance scripts repo
 
+Every script, grouped by topic: open [`tools.html`](tools.html) (built from
+[`tools_catalog.toml`](tools_catalog.toml); the command to rebuild it is at the top of that file).
+
 This repo contains python scripts and libre office functions for performing financial analytics.
 
 ## Setup

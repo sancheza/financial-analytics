@@ -1,0 +1,535 @@
+# Index of this repo's tools. Rebuild tools.html, or check it, with:
+#   ~/dev/infrastructure/scripts/build_tool_directory.py --root .
+#   ~/dev/infrastructure/scripts/build_tool_directory.py --root . --check
+
+[meta]
+title = "Financial Tool Directory"
+subtitle = "Every runnable script in this repo, grouped by topic."
+repo_name = "financial-analytics"
+folders = [".", "bond-analytics", "macros", "quote_server", "quote_server/scripts", "quote_server/libreoffice"]
+rebuild = "~/dev/infrastructure/scripts/build_tool_directory.py --root ."
+
+[[topic]]
+id = "stock_data"
+name = "Stock data"
+order = 1
+summary = ""
+
+[[tool]]
+id = "get_dividend_py"
+topic = "stock_data"
+name = "Dividend yield"
+path = "get_dividend.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Get dividend yield for tickers, optionally written to a file."
+commands = ["./get_dividend.py"]
+
+[[tool]]
+id = "get_ex_dividend_py"
+topic = "stock_data"
+name = "Ex-dividend date"
+path = "get_ex_dividend.py"
+kind = "CLI"
+status = "active"
+safety = "read-only"
+when = "Get a ticker's ex-dividend date."
+commands = ["./get_ex_dividend.py"]
+
+[[tool]]
+id = "get_earnings_date_py"
+topic = "stock_data"
+name = "Earnings date"
+path = "get_earnings_date.py"
+kind = "CLI"
+status = "active"
+safety = "read-only"
+when = "Get a ticker's next earnings date."
+commands = ["./get_earnings_date.py"]
+
+[[tool]]
+id = "get_fair_value_py"
+topic = "stock_data"
+name = "Fair value"
+path = "get_fair_value.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Get fair value estimates, optionally written to a file."
+commands = ["./get_fair_value.py"]
+
+[[tool]]
+id = "get_forwardpe_py"
+topic = "stock_data"
+name = "Forward P/E"
+path = "get_forwardpe.py"
+kind = "CLI"
+status = "active"
+safety = "read-only"
+when = "Get a ticker's forward P/E."
+commands = ["./get_forwardpe.py"]
+
+[[tool]]
+id = "get_pb_py"
+topic = "stock_data"
+name = "Price to book"
+path = "get_pb.py"
+kind = "CLI"
+status = "active"
+safety = "read-only"
+when = "Get a ticker's price-to-book ratio."
+commands = ["./get_pb.py"]
+
+[[tool]]
+id = "get_projected_fcf_py"
+topic = "stock_data"
+name = "Projected free cash flow"
+path = "get_projected_fcf.py"
+kind = "CLI"
+status = "active"
+safety = "read-only"
+when = "Get projected free cash flow from GuruFocus."
+commands = ["./get_projected_fcf.py"]
+
+[[tool]]
+id = "get_ticker_range_py"
+topic = "stock_data"
+name = "Price history download"
+path = "get_ticker_range.py"
+kind = "CLI"
+status = "active"
+safety = "read-only"
+when = "Download recent prices for a fixed list of tickers."
+commands = ["./get_ticker_range.py"]
+
+[[tool]]
+id = "get_yearly_performance_py"
+topic = "stock_data"
+name = "Yearly performance"
+path = "get_yearly_performance.py"
+kind = "CLI"
+status = "active"
+safety = "read-only"
+when = "Show how a stock did in a given year."
+commands = ["./get_yearly_performance.py"]
+
+[[topic]]
+id = "screeners_and_calculators"
+name = "Screeners and calculators"
+order = 2
+summary = ""
+
+[[tool]]
+id = "value_screener_py"
+topic = "screeners_and_calculators"
+name = "Value screener"
+path = "value_screener.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Screen stocks against value criteria."
+commands = ["./value_screener.py"]
+
+[[tool]]
+id = "value_price_screener_py"
+topic = "screeners_and_calculators"
+name = "Low P/E or P/B dividend screener"
+path = "value_price_screener.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Find cheap S&P 500 dividend payers for a year."
+commands = ["./value_price_screener.py"]
+
+[[tool]]
+id = "value_screener_peak_drawdown_py"
+topic = "screeners_and_calculators"
+name = "Drawdown screener"
+path = "value_screener_peak_drawdown.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Find S&P 500 stocks far below their peak."
+commands = ["./value_screener_peak_drawdown.py"]
+
+[[tool]]
+id = "screen_sh"
+topic = "screeners_and_calculators"
+name = "Near-miss screen"
+path = "screen.sh"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Run the value screener and show stocks meeting 7 of 8 criteria."
+commands = ["bash screen.sh"]
+
+[[tool]]
+id = "solve-for-x_py"
+topic = "screeners_and_calculators"
+name = "Percentage solver"
+path = "solve-for-x.py"
+kind = "CLI"
+status = "active"
+safety = "read-only"
+when = "Solve rate, base or result when two are known."
+commands = ["./solve-for-x.py"]
+
+[[topic]]
+id = "bonds_and_treasuries"
+name = "Bonds and Treasuries"
+order = 3
+summary = ""
+
+[[tool]]
+id = "bond-analytics_bond_market_analyzer_py"
+topic = "bonds_and_treasuries"
+name = "Treasury analyzer"
+path = "bond-analytics/bond_market_analyzer.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Fetch and track secondary-market Treasury pricing by CUSIP."
+commands = ["./bond-analytics/bond_market_analyzer.py"]
+
+[[tool]]
+id = "bond-analytics_bond_market_analyzer_viewer_py"
+topic = "bonds_and_treasuries"
+name = "Treasury data viewer"
+path = "bond-analytics/bond_market_analyzer_viewer.py"
+kind = "CLI"
+status = "active"
+safety = "read-only"
+when = "Display saved Treasury bond data."
+commands = ["./bond-analytics/bond_market_analyzer_viewer.py"]
+
+[[tool]]
+id = "bond-analytics_bond_price_server_py"
+topic = "bonds_and_treasuries"
+name = "Bond price chart"
+path = "bond-analytics/bond_price_server.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Serve a price comparison chart in the browser."
+commands = ["./bond-analytics/bond_price_server.py"]
+
+[[tool]]
+id = "bond-analytics_bond_return_calc_py"
+topic = "bonds_and_treasuries"
+name = "Bond return calculator"
+path = "bond-analytics/bond_return_calc.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Evaluate a secondary-market bond."
+commands = ["./bond-analytics/bond_return_calc.py"]
+
+[[tool]]
+id = "bond-analytics_calculate_YTW_py"
+topic = "bonds_and_treasuries"
+name = "Yield to worst"
+path = "bond-analytics/calculate_YTW.py"
+kind = "CLI"
+status = "active"
+safety = "read-only"
+when = "Calculate yield to worst."
+commands = ["./bond-analytics/calculate_YTW.py"]
+
+[[tool]]
+id = "bond-analytics_get_bond_yield_py"
+topic = "bonds_and_treasuries"
+name = "Treasury yields"
+path = "bond-analytics/get_bond_yield.py"
+kind = "CLI"
+status = "active"
+safety = "read-only"
+when = "Show Treasury yields for a duration and date."
+commands = ["./bond-analytics/get_bond_yield.py"]
+
+[[tool]]
+id = "bond-analytics_treasury_total_payout_py"
+topic = "bonds_and_treasuries"
+name = "Total payout"
+path = "bond-analytics/treasury_total_payout.py"
+kind = "CLI"
+status = "active"
+safety = "read-only"
+when = "Total cash return of a Treasury to maturity."
+commands = ["./bond-analytics/treasury_total_payout.py"]
+
+[[tool]]
+id = "bond-analytics_generate_auction_calendar_py"
+topic = "bonds_and_treasuries"
+name = "Auction calendar"
+path = "bond-analytics/generate_auction_calendar.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Make a calendar file of Treasury auctions."
+commands = ["./bond-analytics/generate_auction_calendar.py"]
+
+[[tool]]
+id = "bond-analytics_bond_alert_py"
+topic = "bonds_and_treasuries"
+name = "Yield threshold alert"
+path = "bond-analytics/bond_alert.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Email when yields pass set levels."
+commands = ["./bond-analytics/bond_alert.py"]
+
+[[tool]]
+id = "bond-analytics_bond_yield_high_alert_py"
+topic = "bonds_and_treasuries"
+name = "New yield high alert"
+path = "bond-analytics/bond_yield_high_alert.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Alert with sound when a yield passes its recent high."
+commands = ["./bond-analytics/bond_yield_high_alert.py"]
+
+[[tool]]
+id = "bond-analytics_bond_price_email_py"
+topic = "bonds_and_treasuries"
+name = "Bond price email"
+path = "bond-analytics/bond_price_email.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Email live prices for chosen CUSIPs on a schedule."
+commands = ["./bond-analytics/bond_price_email.py"]
+
+[[tool]]
+id = "bond-analytics_setup_daily_fetch_launchd_py"
+topic = "bonds_and_treasuries"
+name = "Daily fetch schedule"
+path = "bond-analytics/setup_daily_fetch_launchd.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Install the daily price fetch job."
+commands = ["python3 bond-analytics/setup_daily_fetch_launchd.py"]
+
+[[tool]]
+id = "bond-analytics_finra_bond_fetcher_py"
+topic = "bonds_and_treasuries"
+name = "FINRA fetcher (dormant)"
+path = "bond-analytics/finra_bond_fetcher.py"
+kind = "CLI"
+status = "retired"
+safety = "read-only"
+when = "The superseded FINRA data source."
+commands = ["python3 bond-analytics/finra_bond_fetcher.py"]
+
+[[topic]]
+id = "quote_server"
+name = "Quote server"
+order = 4
+summary = ""
+
+[[tool]]
+id = "quote_server_scripts_run_quote_server_py"
+topic = "quote_server"
+name = "Quote server"
+path = "quote_server/scripts/run_quote_server.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Serve cached stock and bond prices to spreadsheets."
+commands = ["./quote_server/scripts/run_quote_server.py"]
+
+[[tool]]
+id = "quote_server_scripts_start_quote_server_sh"
+topic = "quote_server"
+name = "Start quote server"
+path = "quote_server/scripts/start_quote_server.sh"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Run the server in the foreground."
+commands = ["./quote_server/scripts/start_quote_server.sh"]
+
+[[tool]]
+id = "quote_server_scripts_setup_sh"
+topic = "quote_server"
+name = "Quote server setup"
+path = "quote_server/scripts/setup.sh"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Create the environment and install dependencies."
+commands = ["./quote_server/scripts/setup.sh"]
+
+[[tool]]
+id = "quote_server_scripts_check_quote_server_py"
+topic = "quote_server"
+name = "Quote server check"
+path = "quote_server/scripts/check_quote_server.py"
+kind = "CLI"
+status = "active"
+safety = "read-only"
+when = "Report whether the background service is healthy."
+commands = ["./quote_server/scripts/check_quote_server.py"]
+
+[[tool]]
+id = "quote_server_scripts_install_launch_agent_py"
+topic = "quote_server"
+name = "Quote server login service"
+path = "quote_server/scripts/install_launch_agent.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Install or remove the start-at-login service."
+commands = ["./quote_server/scripts/install_launch_agent.py"]
+
+[[tool]]
+id = "quote_server_scripts_install_calc_integration_py"
+topic = "quote_server"
+name = "Calc integration"
+path = "quote_server/scripts/install_calc_integration.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Install or remove the GETQUOTE function in LibreOffice."
+commands = ["./quote_server/scripts/install_calc_integration.py"]
+
+[[tool]]
+id = "quote_server_app_py"
+topic = "quote_server"
+name = "Quote server API"
+path = "quote_server/app.py"
+kind = "Library"
+status = "active"
+safety = "read-only"
+when = "HTTP routes of the quote server."
+commands = []
+
+[[tool]]
+id = "quote_server_cache_py"
+topic = "quote_server"
+name = "Quote cache"
+path = "quote_server/cache.py"
+kind = "Library"
+status = "active"
+safety = "mutating"
+when = "Cache with disk persistence."
+commands = []
+
+[[tool]]
+id = "quote_server_providers_py"
+topic = "quote_server"
+name = "Price providers"
+path = "quote_server/providers.py"
+kind = "Library"
+status = "active"
+safety = "read-only"
+when = "Upstream price lookups."
+commands = []
+
+[[tool]]
+id = "quote_server_refresher_py"
+topic = "quote_server"
+name = "Quote refresher"
+path = "quote_server/refresher.py"
+kind = "Library"
+status = "active"
+safety = "mutating"
+when = "Keeps cached quotes current."
+commands = []
+
+[[tool]]
+id = "quote_server_symbols_py"
+topic = "quote_server"
+name = "Symbol classifier"
+path = "quote_server/symbols.py"
+kind = "Library"
+status = "active"
+safety = "read-only"
+when = "Tells a ticker from a CUSIP."
+commands = []
+
+[[tool]]
+id = "quote_server_watchdog_py"
+topic = "quote_server"
+name = "Refresh watchdog"
+path = "quote_server/watchdog.py"
+kind = "Library"
+status = "active"
+safety = "mutating"
+when = "Restarts a server that stopped refreshing."
+commands = []
+
+[[tool]]
+id = "quote_server_libreoffice_calc_quote_client_py"
+topic = "quote_server"
+name = "Calc client"
+path = "quote_server/libreoffice/calc_quote_client.py"
+kind = "Library"
+status = "active"
+safety = "read-only"
+when = "Lookup functions LibreOffice loads."
+commands = []
+
+[[topic]]
+id = "libreoffice_macros"
+name = "LibreOffice macros"
+order = 5
+summary = ""
+
+[[tool]]
+id = "macros_forward_pe_macro_py"
+topic = "libreoffice_macros"
+name = "Forward P/E macro"
+path = "macros/forward_pe_macro.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Fill forward P/E into a spreadsheet."
+commands = []
+
+[[tool]]
+id = "macros_get_dividend_macro_py"
+topic = "libreoffice_macros"
+name = "Dividend macro"
+path = "macros/get_dividend_macro.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Fill dividend yield into a spreadsheet."
+commands = []
+
+[[tool]]
+id = "macros_get_ex_dividend_macro_py"
+topic = "libreoffice_macros"
+name = "Ex-dividend macro"
+path = "macros/get_ex_dividend_macro.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Fill ex-dividend dates into a spreadsheet."
+commands = []
+
+[[tool]]
+id = "macros_get_fair_value_macro_py"
+topic = "libreoffice_macros"
+name = "Fair value macro"
+path = "macros/get_fair_value_macro.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Fill fair value into a spreadsheet."
+commands = []
+
+[[tool]]
+id = "macros_get_pb_macro_py"
+topic = "libreoffice_macros"
+name = "Price to book macro"
+path = "macros/get_pb_macro.py"
+kind = "CLI"
+status = "active"
+safety = "mutating"
+when = "Fill price-to-book into a spreadsheet."
+commands = []
